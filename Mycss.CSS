@@ -1,0 +1,381 @@
+/* ===== RESET Y CONFIGURACIÓN BASE ===== */
+* {
+    margin: 0;          /* Elimina márgenes por defecto de todos los elementos */
+    padding: 0;         /* Elimina padding por defecto de todos los elementos */
+    box-sizing: border-box; /* Incluye padding y border en el tamaño total del elemento */
+}
+
+body {
+    font-family: 'Arial', sans-serif; /* Fuente principal y de respaldo */
+    background-image: url('maching/maching.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== BARRA DE NAVEGACIÓN PRINCIPAL ===== */
+.navbar {
+    background-color: #212529; /* Color de fondo oscuro */
+    border-bottom: 2px solid #495057; /* Borde inferior de 2px con color gris oscuro */
+    padding: 0;                 /* Sin padding interno */
+    position: fixed;            /* Fija la navbar en la parte superior */
+    width: 100%;                /* Ocupa todo el ancho de la pantalla */
+    top: 0;                     /* Pegada al borde superior */
+    z-index: 1000;              /* Asegura que esté por encima de otros elementos */
+    height: 80px;               /* Altura fija de 80px */
+    display: flex;              /* Activa flexbox para alinear elementos hijos */
+    align-items: center;        /* Centra verticalmente los elementos hijos */
+}
+
+/* ===== CONTENEDOR INTERNO DE LA NAVBAR ===== */
+.nav-container {
+    max-width: 1200px;          /* Ancho máximo de 1200px */
+    width: 100%;                /* Ocupa el 100% del espacio disponible */
+    margin: 0 auto;             /* Centra el contenedor horizontalmente */
+    padding: 0 20px;            /* Padding lateral de 20px, vertical 0 */
+    display: flex;              /* Activa flexbox */
+    justify-content: space-between; /* Distribuye espacio entre elementos */
+    align-items: center;        /* Centra verticalmente los elementos */
+}
+
+/* ===== LOGO/MARCA ===== */
+.nav-logo {
+    color: white;               /* Color de texto blanco */
+    text-decoration: none;      /* Elimina subrayado del enlace */
+    font-size: 2rem;            /* Tamaño de fuente grande (2x el tamaño base) */
+    font-weight: bold;          /* Texto en negrita */
+    transition: color 0.3s ease; /* Transición suave de color durante 0.3 segundos */
+}
+
+.nav-logo:hover {
+    color: #4ecdc4;             /* Color turquesa al pasar el mouse */
+}
+
+/* ===== MENÚ DE NAVEGACIÓN (lista) ===== */
+.nav-menu {
+    display: flex;              /* Distribuye items horizontalmente */
+    list-style: none;           /* Elimina puntos/bullets de la lista */
+    gap: 2rem;                  /* Espacio de 2rem entre items (32px) */
+    margin: 0;                  /* Sin margen externo */
+    padding: 0;                 /* Sin padding interno */
+}
+
+/* ===== ITEMS INDIVIDUALES DEL MENÚ ===== */
+.nav-item {
+    position: relative;         /* Permite posicionar elementos hijos relativamente */
+}
+
+/* ===== ENLACES DE NAVEGACIÓN ===== */
+.nav-link {
+    color: white;               /* Color de texto blanco */
+    text-decoration: none;      /* Elimina subrayado */
+    font-size: 1.2rem;          /* Tamaño de fuente mediano */
+    font-weight: 500;           /* Grosor de fuente medio (500) */
+    padding: 0.5rem 1rem;       /* Padding interno: 8px arriba/abajo, 16px izquierda/derecha */
+    transition: all 0.3s ease;  /* Transición suave para todas las propiedades */
+    display: block;             /* Hace que el enlace ocupe todo el ancho disponible */
+}
+
+.nav-link:hover {
+    color: #ff6b6b;             /* Color rojo coral al pasar el mouse */
+    transform: translateY(-2px); /* Efecto de levitación: sube 2px */
+}
+
+/* ===== BOTÓN HAMBURGUESA (SOLO MÓVIL) ===== */
+.nav-toggle {
+    display: none;              /* Oculta el botón por defecto (solo visible en móvil) */
+    flex-direction: column;     /* Apila elementos hijos verticalmente */
+    justify-content: center;    /* Centra verticalmente el contenido */
+    align-items: center;        /* Centra horizontalmente el contenido */
+    width: 44px;                /* Ancho fijo de 44px */
+    height: 44px;               /* Alto fijo de 44px */
+    background: transparent;    /* Fondo transparente */
+    border: 2px solid white;    /* Borde blanco de 2px */
+    border-radius: 5px;         /* Esquinas redondeadas de 5px */
+    cursor: pointer;            /* Cambia cursor a mano al pasar sobre el botón */
+    padding: 8px;               /* Padding interno de 8px */
+    transition: all 0.3s ease;  /* Transición suave para todas las propiedades */
+}
+
+.nav-toggle:hover {
+    background: rgba(255, 255, 255, 0.1); /* Fondo blanco semi-transparente al hover */
+}
+
+/* ===== ICONO HAMBURGUESA (las 3 rayas) ===== */
+.hamburger {
+    width: 24px;                /* Ancho de 24px para la raya central */
+    height: 3px;                /* Alto de 3px para la raya central */
+    background: white;          /* Color blanco */
+    position: relative;         /* Permite posicionar los pseudo-elementos */
+    transition: all 0.3s ease;  /* Transición suave para animaciones */
+}
+
+/* ===== RAYA SUPERIOR DEL HAMBURGUESA ===== */
+
+
+.hamburger::before {
+    content: '';                /* Necesario para que aparezca el pseudo-elemento */
+    position: absolute;         /* Posiciona absolutamente respecto al .hamburger */
+    width: 24px;                /* Mismo ancho que la raya central */
+    height: 3px;                /* Mismo alto que la raya central */
+    background: white;          /* Mismo color */
+    left: 0;                    /* Alineado a la izquierda */
+    transition: all 0.3s ease;  /* Transición suave */
+    transform: translateY(-8px); /* Posiciona 8px arriba de la raya central */
+}
+
+
+
+/* ===== RAYA INFERIOR DEL HAMBURGUESA ===== */
+.hamburger::after {
+    content: '';                /* Necesario para pseudo-elemento */
+    position: absolute;         /* Posicionamiento absoluto */
+    width: 24px;                /* Mismo ancho */
+    height: 3px;                /* Mismo alto */
+    background: white;          /* Mismo color */
+    left: 0;                    /* Alineado a la izquierda */
+    transition: all 0.3s ease;  /* Transición suave */
+    transform: translateY(8px); /* Posiciona 8px abajo de la raya central */
+}
+
+/* ===== CONTENIDO PRINCIPAL DE LA PÁGINA ===== */
+.content {
+    margin-top: 100px;          /* Margen superior para no quedar detrás de la navbar fija */
+    padding: 2rem;              /* Padding interno de 32px */
+    text-align: center;         /* Centra el texto horizontalmente */
+}
+
+/* ===== MEDIA QUERY PARA MÓVILES (≤768px) ===== */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 15px;        /* Reduce padding lateral a 15px */
+    }
+    
+    /* MOSTRAR BOTÓN HAMBURGUESA EN MÓVIL */
+    .nav-toggle {
+        display: flex;          /* Hace visible el botón hamburguesa */
+    }
+    
+    /* ESTILOS PARA EL MENÚ EN MÓVIL */
+    .nav-menu {
+        position: absolute;     /* Posiciona absolutamente respecto al contenedor padre */
+        top: 100%;              /* Coloca justo debajo de la navbar (100% de su altura) */
+        left: 0;                /* Alineado al borde izquierdo */
+        width: 100%;            /* Ocupa todo el ancho */
+        background-color: #212529; /* Mismo fondo que la navbar */
+        flex-direction: column; /* Apila items verticalmente */
+        gap: 0;                 /* Elimina espacio entre items */
+        padding: 1rem 0;        /* Padding vertical de 16px, horizontal 0 */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
+        transform: translateY(-100%); /* Oculta el menú moviéndolo arriba */
+        opacity: 0;             /* Hace completamente transparente */
+        visibility: hidden;     /* Oculta para lectores de pantalla */
+        transition: all 0.3s ease; /* Animación suave */
+    }
+    
+    /* CLASE ACTIVA QUE MUESTRA EL MENÚ */
+    .nav-menu.active {
+        transform: translateY(0); /* Vuelve a su posición normal */
+        opacity: 1;              /* Hace completamente visible */
+        visibility: visible;     /* Muestra para lectores de pantalla */
+    }
+    
+    /* ITEMS DEL MENÚ EN MÓVIL */
+    .nav-item {
+        width: 100%;            /* Cada item ocupa todo el ancho */
+        text-align: center;     /* Centra el texto */
+    }
+    
+    /* ENLACES EN MÓVIL */
+    .nav-link {
+        padding: 1rem 2rem;     /* Padding más grande para fácil tapping */
+        font-size: 1.4rem;      /* Texto más grande para móvil */
+        border-bottom: 1px solid #495057; /* Línea separadora entre items */
+    }
+    
+    /* ANIMACIÓN: HAMBURGUESA → EQUIS */
+    .nav-toggle.active .hamburger {
+        background: transparent; /* Hace invisible la raya central */
+    }
+    
+    .nav-toggle.active .hamburger::before {
+        transform: rotate(45deg); /* Rota 45 grados para formar la equis */
+    }
+    
+    .nav-toggle.active .hamburger::after {
+        transform: rotate(-45deg); /* Rota -45 grados para completar la equis */
+    }
+    
+    /* AJUSTAR LOGO EN MÓVIL */
+    .nav-logo {
+        font-size: 1.6rem;      /* Reduce tamaño del logo */
+    }
+}
+
+/* ===== EFECTO PARA PÁGINA ACTUAL ===== */
+.nav-link.active {
+    color: #4ecdc4 !important;   /* Color turquesa para enlace activo */
+    font-weight: bold;           /* Texto en negrita */
+}
+
+/* ===== EFECTOS VISUALES ADICIONALES ===== */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra suave bajo la navbar */
+}
+
+.nav-link {
+    border-radius: 5px;         /* Esquinas redondeadas en los enlaces */
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1); /* Fondo semi-transparente al hover */
+}
+
+/*========PRODUCTS=======================*/
+.text-1{
+    color: white;
+    -webkit-text-stroke: 1.5px #000000;
+     
+}
+.machings .option1{
+    position: relative;
+    background-color: #ff6b6b;
+
+}
+
+.product-icon{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    object-fit:contain;
+    z-index: 2;
+
+}
+.product-text {
+    position: relative;
+    z-index: 3;
+    font-weight: bold;
+    color: white;
+}
+
+.machings{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+
+    
+
+}
+
+.machings div{
+    padding: 50px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 12px;
+    min-width: 60px;
+    flex: 1;
+    max-width: 200px;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    
+}
+
+.machings div:hover{
+      transform: translateY(-5px); /* ✅ Efecto al pasar mouse */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.machings div:nth-child(1) {background-color: #ff6b6b;}
+.machings div:nth-child(2) { background-color: #4ecdc4;}
+.machings div:nth-child(3) { background-color: #ffd166;}
+.machings div:nth-child(4) { background-color: #06d6a0; }
+
+/* Tablet */
+@media (max-width: 768px) {
+    .machings {
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .machings div {
+        padding: 25px;
+        min-width: 70px;
+        font-size: 1.1em;
+        max-width: 150px;
+    }
+}
+
+/* Móvil */
+@media (max-width: 480px) {
+    .machings {
+        gap: 12px;
+        padding: 15px;
+    }
+    
+    .machings div {
+        padding: 20px;
+        min-width: 60px;
+        font-size: 1em;
+        max-width: 120px;
+    }
+}
+
+/* Móvil muy pequeño - una columna */
+@media (max-width: 360px) {
+    .machings {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .machings div {
+        width: 80%;
+        max-width: none;
+        padding: 25px;
+    }
+}
+
+/* ===== ESCRITORIO (website) ===== */
+@media (min-width: 1025px) {
+    .machings .option1 {
+        position: relative;
+        overflow: visible; /* Permite que la imagen se salga del elemento */
+        
+    }
+    
+    .machings .option1::after {
+        content: '';
+        position: absolute;
+        top: 100%; /* Coloca la imagen debajo del elemento */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px; /* Tamaño de la imagen */
+        height: 150px;
+        background-image: url('maching/machings-removebg-preview.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-top: 15px; /* Espacio entre el elemento y la imagen */
+        z-index: 10;
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Efecto hover para la imagen */
+    .machings .option1:hover::after {
+        transform: translateX(-50%) scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+}

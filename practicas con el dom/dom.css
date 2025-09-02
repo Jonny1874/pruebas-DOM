@@ -1,0 +1,38 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+button{
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    border-radius: 20px;
+    margin: 15px;
+    padding: 10px 30px;
+    border: 3px solid#008CBA;
+    user-select: none;
+    cursor: pointer;
+    transition-duration: 0.4s;
+}
+
+#contenedor{
+    position: absolute;
+    left: 650px;
+    bottom: 300px;
+    height: 220px;
+    width: 450px;
+    background-color: white;
+    border: 5px solid black;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+button:hover{
+    background-color: blue;
+    }
