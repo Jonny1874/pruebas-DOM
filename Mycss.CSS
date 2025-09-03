@@ -273,9 +273,8 @@ body {
     margin: 0 auto;
     width: 100%;
 
-    
-
 }
+
 
 .machings div{
     padding: 50px;
@@ -292,6 +291,9 @@ body {
     transition: transform 0.3s ease;
     
 }
+
+
+
 
 .machings div:hover{
       transform: translateY(-5px); /* ✅ Efecto al pasar mouse */
@@ -356,26 +358,34 @@ body {
     }
     
     .machings .option1::after {
-        content: '';
-        position: absolute;
-        top: 100%; /* Coloca la imagen debajo del elemento */
-        left: 50%;
-        transform: translateX(-50%);
-        width: 150px; /* Tamaño de la imagen */
-        height: 150px;
-        background-image: url('maching/machings-removebg-preview.png');
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        margin-top: 15px; /* Espacio entre el elemento y la imagen */
-        z-index: 10;
-        border-radius: 50%;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+       content: '';
+    position: absolute;
+    top: calc(100% + 10px); /* ← Debajo del texto con espacio */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px; /* ← Imagen mucho más pequeña */
+    height: 150px;
+    background-image: url('maching/machings-removebg-preview.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: white; /* ← Sin fondo blanco */
+    z-index: 10;
+    transition: all 0.3s ease;
+       
+     /* Estilos adicionales para el texto */
+    display: flex;
+    align-items: flex-end; /* Texto en la parte inferior */
+    justify-content: center;
+    padding-bottom: 10px; /* Espacio del texto */
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+}
     }
     
     /* Efecto hover para la imagen */
-    .machings .option1:hover::after {
-        transform: translateX(-50%) scale(1.1);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-    }
-}
+
+

@@ -1,97 +1,43 @@
 
  
 //=========================================DOMD MACHINGS===========================================
-class bandingManchin {
-    constructor(DT1, DT2, DT3, DT4) {
-        this.DT1 = Number(DT1);
-        this.DT2 = Number(DT2);
-        this.DT3 = Number(DT3);
-        this.DT4 = Number(DT4); 
+
+class ProductManager {
+    constructor(...prices) {
+        this.prices = prices.map(Number);
+        this.productNames = ["MA-558 Basic", "MA-559 Pro", "MA-560 Premium", "MA-561 Ultra"];
     }
 
-    getProduct() {
-        let productSelected = prompt("You select product: MA-558 please confirm with 'ok'");
-        if (productSelected == "ok") {
-            alert("Product added to your cart shopping");
-            return true; // ✅ Confirmación exitosa
-        } else {
-            alert("Have a good day. Please reconsider your purchase");
-            return false; // ✅ Confirmación cancelada
-        }
+    confirmPurchase(productIndex) {
+        const confirm = prompt(`You selected: ${this.productNames[productIndex]}. Confirm with "ok"`);
+        return confirm?.toLowerCase() === "ok";
     }
 
-    miInfo() {
-        // ✅ Este método ahora muestra PROMPT directamente
-        let money = Number(prompt("Enter the amount of money you have:"));
+    checkAffordability(priceIndex) {
+        const price = this.prices[priceIndex];
+        const money = Number(prompt(`Enter money for ${this.productNames[priceIndex]}:`));
         
-        if (money >= this.DT1) {
-            prompt("Congratulations!", `You have enough money ($${money}) to get this product with the price of $${this.DT1}`);
+        if (money >= price) {
+            alert(`✅ Enough! You have $${money} for $${price}`);
         } else {
-            prompt("Sorry", `You need $${this.DT1 - money} more to get this item. Current money: $${money}`);
+            alert(`❌ Need $${price - money} more. You have: $${money}`);
         }
     }
-
-     miInfo2() {
-        // ✅ Este método ahora muestra PROMPT directamente
-        let money = Number(prompt("Enter the amount of money you have:"));
-        
-        if (money >= this.DT2) {
-            prompt("Congratulations!", `You have enough money ($${money}) to get this product with the price of $${this.DT2}`);
-        } else {
-            prompt("Sorry", `You need $${this.DT2 - money} more to get this item. Current money: $${money}`);
-        }
-    }
-
-    miInfo3() {
-        // ✅ Este método ahora muestra PROMPT directamente
-        let money = Number(prompt("Enter the amount of money you have:"));
-        
-        if (money >= this.DT3) {
-            prompt("Congratulations!", `You have enough money ($${money}) to get this product with the price of $${this.DT3}`);
-        } else {
-            prompt("Sorry", `You need $${this.DT3 - money} more to get this item. Current money: $${money}`);
-        }
-    }
-
- miInfo4() {
-        // ✅ Este método ahora muestra PROMPT directamente
-        let money = Number(prompt("Enter the amount of money you have:"));
-        
-        if (money >= this.DT4) {
-            prompt("Congratulations!", `You have enough money ($${money}) to get this product with the price of $${this.DT4}`);
-        } else {
-            prompt("Sorry", `You need $${this.DT4 - money} more to get this item. Current money: $${money}`);
-        }
-    }
-
-
 }
 
-// Objeto global
-let productsPrice = new bandingManchin("7000", "9000", "13000", "15000");
-//============================Event 1st Element======================================================================
-// Event listener
-// Opción 2: Si están dentro de .machings
-document.querySelector('.machings').addEventListener('click', (e)=> {
-     if (e.target.classList.contains('option1')) {
-        const confirmed = productsPrice.getProduct();
-        if (confirmed) productsPrice.miInfo();
-    }
-    else if (e.target.classList.contains('option2')) {
-        const confirmed2 = productsPrice.getProduct();
-        if (confirmed2) productsPrice.miInfo2();
-    }
-    else if (e.target.classList.contains('option3')) {
-        const confirmed3 = productsPrice.getProduct();
-        if (confirmed3) productsPrice.miInfo3();
-    } 
+// Uso
+const productManager = new ProductManager("7000", "9000", "13000", "15000");
 
-    else if(e.target.classList.contains('option4')){
-        const confirmed4 = productsPrice.getProduct();
-        if(confirmed4) productsPrice.miInfo4();
+document.querySelector('.machings').addEventListener('click', (e) => {
+    for (let i = 0; i < 4; i++) {
+        if (e.target.classList.contains(`option${i + 1}`)) {
+            if (productManager.confirmPurchase(i)) {
+                productManager.checkAffordability(i);
+            }
+            break;
+        }
     }
 });
-
 
 
  
