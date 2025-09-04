@@ -28,13 +28,15 @@ class ProductManager {
 // Uso
 const productManager = new ProductManager("7000", "9000", "13000", "15000");
 
-document.querySelector('.machings').addEventListener('click', (e) => {
-    for (let i = 0; i < 4; i++) {
-        if (e.target.classList.contains(`option${i + 1}`)) {
-            if (productManager.confirmPurchase(i)) {
-                productManager.checkAffordability(i);
-            }
-            break;
+document.querySelector('.features').addEventListener('click', (e) => {
+    // Verificar si el click fue en cualquier botón con clase .card-btn
+    if (e.target.classList.contains('card-btn')) {
+        // Obtener el product-id del data attribute
+        const productId = parseInt(e.target.getAttribute('data-product-id'));
+        
+        // Usar el productId directamente (ya no necesitas el loop)
+        if (productManager.confirmPurchase(productId)) {
+            productManager.checkAffordability(productId);
         }
     }
 });
